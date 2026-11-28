@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:14.3
+    restart: always
+    container_name: rapidash_db
+    ports:
+      - '5433:5432'
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - rapidash_db_data:/var/lib/postgresql/data
+
+volumes:
+  rapidash_db_data:
