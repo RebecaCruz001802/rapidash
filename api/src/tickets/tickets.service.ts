@@ -5,16 +5,28 @@ import { Ticket } from './entities/ticket.entity';
 import { Seat } from '../seats/entities/seat.entity';
 import { SEAT_STATUS } from '../seats/constants/seat-status.constants';
 import { CreateTicketDto } from './dto/create-ticket.dto';
+import { User } from '../auth/entities/user.entity';
+import { IDENTITY_STATUS } from '../auth/constants/identity-status.constants';
+import { ForbiddenException } from '@nestjs/common';
+
 
 @Injectable()
 export class TicketsService {
   constructor(
     @InjectRepository(Ticket)
     private ticketRepository: Repository<Ticket>,
+        @InjectRepository(User)
+    private userRepository: Repository<User>,
     private dataSource: DataSource,
   ) {}
 
   async purchase(createTicketDto: CreateTicketDto, userEmail: string) {
+        const user = await this.userRepository.findOne({ where: { userEmail } });
+    if (user?.userIdentityStatus !== IDENTITY_STATUS.VERIFIED) {
+      throw new ForbiddenException(
+        'Debes verificar tu identidad antes de comprar',
+      );
+    }
     const now = new Date();
 
     

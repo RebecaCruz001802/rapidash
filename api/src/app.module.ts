@@ -8,6 +8,7 @@ import { RoutesModule } from './routes/routes.module';
 import { TripsModule } from './trips/trips.module';
 import { SeatsModule } from './seats/seats.module';
 import { TicketsModule } from './tickets/tickets.module';
+import { IdentityModule } from './identity/identity.module';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { TicketsModule } from './tickets/tickets.module';
       TripsModule,
       SeatsModule,
       TicketsModule,
+      IdentityModule,
   ],
   controllers: [AppController],
   providers: [AppService],
