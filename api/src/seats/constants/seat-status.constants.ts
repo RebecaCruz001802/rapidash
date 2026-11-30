@@ -3,3 +3,4 @@ export enum SEAT_STATUS {
   RESERVED = 'Reservado',
   SOLD = 'Comprado',
 }
+export const RESERVATION_MINUTES = 10;

@@ -9,6 +9,7 @@ import { Trip } from './entities/trip.entity';
 import { Route } from '../routes/entities/route.entity';
 import { Seat } from '../seats/entities/seat.entity';
 import { CreateTripDto } from './dto/create-trip.dto';
+import { ConflictException } from '@nestjs/common';
 
 @Injectable()
 export class TripsService {
@@ -70,8 +71,14 @@ export class TripsService {
     return trip;
   }
 
-  async remove(id: string) {
-    await this.tripRepository.delete({ tripId: id });
+    async remove(id: string) {
+    try {
+      await this.tripRepository.delete({ tripId: id });
+    } catch {
+      throw new ConflictException(
+        'No se puede eliminar: ya hay boletos comprados',
+      );
+    }
     return { message: 'Viaje eliminado' };
   }
 }

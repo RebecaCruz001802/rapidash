@@ -61,8 +61,14 @@ export class RoutesService implements OnModuleInit {
     return this.routeRepository.save(routeToUpdate);
   }
 
-  async remove(id: string) {
-    await this.routeRepository.delete({ routeId: id });
+    async remove(id: string) {
+    try {
+      await this.routeRepository.delete({ routeId: id });
+    } catch {
+      throw new ConflictException(
+        'No se puede eliminar: ya hay boletos comprados',
+      );
+    }
     return { message: 'Ruta eliminada' };
   }
 }

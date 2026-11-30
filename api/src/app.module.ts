@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module';
 import { RoutesModule } from './routes/routes.module';
 import { TripsModule } from './trips/trips.module';
 import { SeatsModule } from './seats/seats.module';
+import { TicketsModule } from './tickets/tickets.module';
 
 @Module({
   imports: [
@@ -23,10 +24,11 @@ import { SeatsModule } from './seats/seats.module';
       synchronize: true,
      
     }),
-        AuthModule,
-        RoutesModule,
-    TripsModule,
-    SeatsModule,
+      AuthModule,
+      RoutesModule,
+      TripsModule,
+      SeatsModule,
+      TicketsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
