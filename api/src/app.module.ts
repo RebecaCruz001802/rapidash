@@ -4,11 +4,15 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
+import { RoutesModule } from './routes/routes.module';
+import { TripsModule } from './trips/trips.module';
+import { SeatsModule } from './seats/seats.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot(),
     TypeOrmModule.forRoot({
+      
       type: 'postgres',
       host: process.env.DB_HOST,
       port: Number(process.env.DB_PORT),
@@ -20,6 +24,9 @@ import { AuthModule } from './auth/auth.module';
      
     }),
         AuthModule,
+        RoutesModule,
+    TripsModule,
+    SeatsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
